@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rina's Australian Nursing Registration Plan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .highlight-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px solid #667eea;
+        }
+        
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .cost-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cost-label {
+            font-weight: 600;
+        }
+        
+        .cost-value {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .alert-critical {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+        
+        .alert h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .alert-critical h4 {
+            color: #721c24;
+        }
+        
+        .alert-success h4 {
+            color: #155724;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+        
+        .checklist li:before {
+            content: "✓";
+            color: white;
+            background: #28a745;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        
+        .links-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .links-section h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .link-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .link-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .link-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .link-url {
+            color: #764ba2;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+        
+        .pathway-steps {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .step {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: start;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            color: #764ba2;
+            margin-bottom: 5px;
+        }
+        
+        .philippines-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .australia-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #333;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .link-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .philippines-badge, .australia-badge {
+                display: block;
+                margin-left: 0;
+                margin-top: 5px;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Rina's Australian Nursing Registration Plan</h1>
+            <p>Complete IQNM Pathway via AHPRA</p>
+        </header>
+        
+        <div class="content">
+            <!-- Important Clarification -->
+            <div class="alert alert-success">
+                <h4>✅ Important Clarification: MCQ Exam = NCLEX-RN</h4>
+                <p>AHPRA's "MCQ Exam" in their pathway is actually the <strong>NCLEX-RN</strong> (National Council Licensure Examination for Registered Nurses). This is the same standardized exam used in the USA and Canada, delivered by Pearson VUE. Rina can take this exam in Manila, Philippines before coming to Australia!</p>
+            </div>
+
+            <!-- Complete IQNM Pathway -->
+            <div class="section">
+                <h2>📋 Complete IQNM Assessment Pathway</h2>
+                <div class="pathway-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>English Language Test <span class="philippines-badge">🇵🇭 Philippines</span></h4>
+                            <p><strong>IELTS 7.0</strong> in all bands OR <strong>OET Grade B</strong> in all sub-tests</p>
+                            <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Can be completed at test centers in Cebu or Manila</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Pay IQNM Fees <span class="philippines-badge">🇵🇭 Philippines</span></h4>
+                            <p>Complete AHPRA self-check and pay the IQNM assessment fees via online dashboard</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Orientation Part 1 <span class="philippines-badge">🇵🇭 Philippines</span></h4>
+                            <p>Online orientation about Australian healthcare system and nursing standards</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Portfolio Submission <span class="philippines-badge">🇵🇭 Philippines</span></h4>
+                            <p>Submit documentation of nursing qualifications and work experience</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>MCQ Exam (NCLEX-RN) <span class="philippines-badge">🇵🇭 Philippines</span></h4>
+                            <p>Computer-adaptive test covering nursing knowledge, skills, and clinical judgment</p>
+                            <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Testing center location: Makati, Manila at Pearson VUE</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h4>OSCE Preparation Course <span class="australia-badge">🇦🇺 Australia</span></h4>
+                            <p>4-week intensive course in Melbourne (Victoria University) or other providers</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">
+                            <h4>OSCE Practical Exam <span class="australia-badge">🇦🇺 Australia</span></h4>
+                            <p>Objective Structured Clinical Examination - practical nursing skills assessment in Adelaide</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">8</div>
+                        <div class="step-content">
+                            <h4>Apply for Registration</h4>
+                            <p>Submit formal application to AHPRA for Australian nursing registration</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">9</div>
+                        <div class="step-content">
+                            <h4>Orientation Part 2</h4>
+                            <p>Final orientation and onboarding as a registered nurse in Australia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success" style="margin-top: 20px;">
+                    <h4>🎉 Great News!</h4>
+                    <p>Steps 1-5 can be completed entirely in the Philippines! Only the OSCE preparation course and exam require travel to Australia.</p>
+                </div>
+            </div>
+
+            <!-- NCLEX-RN Details -->
+            <div class="section">
+                <h2>📝 NCLEX-RN (MCQ Exam) Details</h2>
+                
+                <div class="highlight-box">
+                    <h3>What is NCLEX-RN?</h3>
+                    <p>The National Council Licensure Examination for Registered Nurses is a standardized computer-adaptive test that adjusts difficulty based on your answers. It's used globally to assess nursing competency.</p>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>Test Content Areas:</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Safe and effective care environment</li>
+                            <li>Health promotion and maintenance</li>
+                            <li>Psychosocial integrity</li>
+                            <li>Physiological integrity</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <div class="cost-item">
+                            <span class="cost-label">Test Location in Philippines:</span>
+                            <span class="cost-value">Pearson VUE, Makati, Manila</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="cost-label">Results Available:</span>
+                            <span class="cost-value">Within a few days</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="cost-label">Exam Fee:</span>
+                            <span class="cost-value">Check AHPRA website</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert" style="margin-top: 15px;">
+                    <h4>💡 Helpful Tip</h4>
+                    <p>If Rina passed the NCLEX-USA exam in the past 10 years, she can apply for an exam exemption and skip this step!</p>
+                </div>
+            </div>
+
+            <!-- English Language Testing -->
+            <div class="section">
+                <h2>🗣️ English Language Testing (Cebu/Philippines)</h2>
+                
+                <div class="highlight-box">
+                    <h3>🎯 OET (Recommended for Nurses)</h3>
+                    <div class="cost-item">
+                        <span class="cost-label">CEVAS Prep Course:</span>
+                        <span class="cost-value">₱3,950 (unlimited)</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Exam Fee (estimate):</span>
+                        <span class="cost-value">₱14,000-18,000</span>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Why OET?</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Healthcare-specific scenarios and vocabulary</li>
+                        <li>Higher pass rates for nurses</li>
+                        <li>Directly relevant to nursing work</li>
+                        <li>Grade B in all sub-tests = IELTS 7.0 equivalent</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Providers in Cebu:</strong> CEVAS, ITTI Philippines (official OET provider), 3D Academy</p>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <h3>📝 IELTS Alternative</h3>
+                    <div class="cost-item">
+                        <span class="cost-label">Prep Course:</span>
+                        <span class="cost-value">₱5,500-7,500</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Exam Fee:</span>
+                        <span class="cost-value">₱12,720</span>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Advantages:</strong> Cheaper exam fee, more test locations worldwide</p>
+                    <p><strong>Providers in Cebu:</strong> Intercountry Philippines, CEVAS, 3D Institute, GLC</p>
+                </div>
+            </div>
+
+            <!-- OSCE Preparation -->
+            <div class="section">
+                <h2>🎓 OSCE Preparation in Australia (Victoria)</h2>
+                
+                <div class="highlight-box">
+                    <h3>Victoria University - St Albans/Sunshine Campus</h3>
+                    <div class="cost-item">
+                        <span class="cost-label">Duration:</span>
+                        <span class="cost-value">4 weeks full-time</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">CRICOS Code:</span>
+                        <span class="cost-value">115011H (Student Visa eligible)</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Class Size:</span>
+                        <span class="cost-value">Maximum 16 students</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Estimated Cost:</span>
+                        <span class="cost-value">AUD $3,500-5,000</span>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>Prerequisites:</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Must pass NCLEX-RN (MCQ exam) first</li>
+                            <li>Must have completed Orientation Part 1 and Portfolio</li>
+                            <li>English requirement: IELTS 7.0 or OET Grade B</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">OSCE Exam Details</h3>
+                <div class="highlight-box">
+                    <div class="cost-item">
+                        <span class="cost-label">Exam Cost:</span>
+                        <span class="cost-value">AUD $4,000 (paid to AHPRA)</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Location:</span>
+                        <span class="cost-value">Adelaide, South Australia</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Frequency:</span>
+                        <span class="cost-value">Monthly</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Booking:</span>
+                        <span class="cost-value">Within 5 days of payment confirmation</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Results:</span>
+                        <span class="cost-value">Within 8 weeks</span>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Note:</strong> Booking is first-come, first-served. You'll receive an email with 2 available dates to choose from.</p>
+                </div>
+            </div>
+
+            <!-- Visa Options -->
+            <div class="section">
+                <h2>✈️ Visa Options & Critical Issues</h2>
+                
+                <div class="highlight-box">
+                    <h3>Student Visa (Subclass 500)</h3>
+                    <div class="cost-item">
+                        <span class="cost-label">Application Fee:</span>
+                        <span class="cost-value">AUD $2,000 (~₱75-80,000)</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">OSHC Insurance:</span>
+                        <span class="cost-value">AUD $500-600</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Required For:</span>
+                        <span class="cost-value">CRICOS-registered courses</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-critical" style="margin-top: 20px;">
+                    <h4>⚠️ Critical Timing Issue</h4>
+                    <p>The 4-week course may not provide enough visa duration to wait for an OSCE exam slot (which are monthly and book quickly). Must carefully time course enrollment with exam availability or consider course packaging to extend visa.</p>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <h3>Visitor Visa Alternative</h3>
+                    <div class="cost-item">
+                        <span class="cost-label">Application Fee:</span>
+                        <span class="cost-value">~AUD $200</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Study Limit:</span>
+                        <span class="cost-value">Up to 3 months</span>
+                    </div>
+                </div>
+
+                <div class="alert" style="margin-top: 15px;">
+                    <h4>⚠️ Important Restriction</h4>
+                    <p>Since July 2024, you <strong>CANNOT switch from Visitor Visa to Student Visa</strong> while in Australia. Must verify with Victoria University if they accept visitor visa students for their CRICOS-registered OSCE preparation course.</p>
+                </div>
+            </div>
+
+            <!-- Cost Estimate -->
+            <div class="section">
+                <h2>💰 Complete Cost Estimate</h2>
+                
+                <h3>In Philippines (Steps 1-5):</h3>
+                <div class="highlight-box">
+                    <div class="cost-item">
+                        <span class="cost-label">OET Preparation:</span>
+                        <span class="cost-value">₱3,950</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">OET Exam:</span>
+                        <span class="cost-value">₱14,000-18,000</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">IQNM Assessment Fees:</span>
+                        <span class="cost-value">Check AHPRA</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">NCLEX-RN Exam:</span>
+                        <span class="cost-value">Check AHPRA</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">In Australia (Steps 6-7):</h3>
+                <div class="highlight-box">
+                    <div class="cost-item">
+                        <span class="cost-label">Visa Fee:</span>
+                        <span class="cost-value">AUD $2,000 or $200</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">OSCE Prep Course:</span>
+                        <span class="cost-value">AUD $3,500-5,000</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">OSCE Exam:</span>
+                        <span class="cost-value">AUD $4,000</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">OSHC Insurance:</span>
+                        <span class="cost-value">AUD $500-600</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Living Expenses:</span>
+                        <span class="cost-value">6-8 weeks Melbourne</span>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-label">Accommodation & Flights:</span>
+                        <span class="cost-value">Variable</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Items -->
+            <div class="section">
+                <h2>✅ Critical Action Items</h2>
+                <ul class="checklist">
+                    <li>
+                        <div>
+                            <strong>Step 1: English Test</strong><br>
+                            Choose OET or IELTS and begin preparation in Cebu. Book test at CEVAS or other provider.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Step 2: AHPRA Registration</strong><br>
+                            Complete AHPRA self-check online and pay IQNM assessment fees to begin the process.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Step 3: NCLEX-RN Preparation</strong><br>
+                            Begin studying for the NCLEX-RN exam (MCQ exam) to take in Manila.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Step 4: Contact Victoria University</strong><br>
+                            Clarify visa requirements, course timing, and OSCE exam coordination.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Step 5: Plan Visa Strategy</strong><br>
+                            Determine Student Visa vs Visitor Visa based on Victoria Uni requirements and timing.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Alternative: Employer Sponsorship</strong><br>
+                            Consider finding Australian employer for skilled worker visa (subclass 482) sponsorship.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Timeline Warning -->
+            <div class="section">
+                <div class="alert alert-critical">
+                    <h4>⏰ Key Timeline Concern</h4>
+                    <p>The major planning challenge is timing the 4-week OSCE prep course so the visa covers the OSCE exam date. Since exams are held monthly in Adelaide but book quickly on a first-come, first-served basis, careful coordination is essential. Consider:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Booking OSCE exam BEFORE coming to Australia (pay fee early to get dates)</li>
+                        <li>Course packaging to extend visa duration</li>
+                        <li>Strategic timing of course start date to align with exam availability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Links -->
+        <div class="links-section">
+            <h2>🔗 Important Resources</h2>
+            <div class="link-grid">
+                <a href="https://www.ahpra.gov.au/registration/international-applications.aspx" target="_blank" class="link-card">
+                    <h3>🏛️ AHPRA IQNM Assessment</h3>
+                    <p>Official AHPRA page for internationally qualified nurses and midwives - start your application here</p>
+                    <span class="link-url">ahpra.gov.au/registration/international-applications</span>
+                </a>
+                
+                <a href="https://www.vu.edu.au/courses/osce-preparation-program-for-nurses-jqpn/international" target="_blank" class="link-card">
+                    <h3>🎓 Victoria University OSCE Program</h3>
+                    <p>Official JQPN OSCE Preparation Program for Nurses - International students</p>
+                    <span class="link-url">vu.edu.au/courses/osce-preparation-program</span>
+                </a>
+                
+                <a href="https://oet.com/post/oet-vs-ielts-which-is-best" target="_blank" class="link-card">
+                    <h3>📊 OET vs IELTS Comparison</h3>
+                    <p>Official comparison guide to help decide which English test is best for healthcare professionals</p>
+                    <span class="link-url">oet.com/post/oet-vs-ielts-which-is-best</span>
+                </a>
+                
+                <a href="https://www.cevasphilippines.com/oetreviewcenter" target="_blank" class="link-card">
+                    <h3>🏫 CEVAS Review Center - Cebu</h3>
+                    <p>IELTS and OET preparation courses in Cebu with unlimited access package (₱3,950)</p>
+                    <span class="link-url">cevasphilippines.com/oetreviewcenter</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
